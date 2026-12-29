@@ -57,7 +57,7 @@ The desk party page, by `crowd-3d measure` in headless Chrome on 29 December 202
 
 The crowd itself is at most 4 of those draw calls, or 7 with a shadow map.
 
-**Frame times: no useful figure yet.** The machine used has no graphics card, so Chrome drew on a CPU that was also busy with other work. The middle frame took 8,833 ms, 2,100 ms and 167 ms for the three rows. That says little about any phone or graphics card. Run `crowd-3d measure --gpu` on yours. The JavaScript side is small: `crowd.update` took 0.07 ms (middle of 600 frames, moving camera) for 480 characters in Node.js on the same machine.
+**Frame times: no useful figure yet.** The graphics card was not used: Chrome drew on a CPU that was also busy with other work. The middle frame took 8,833 ms, 2,100 ms and 167 ms for the three rows. That says little about any phone or graphics card. Run `crowd-3d measure --gpu` on yours. The JavaScript side is small: `crowd.update` took 0.07 ms (middle of 600 frames, moving camera) for 480 characters in Node.js on the same machine.
 
 ## Limits
 
