@@ -1,0 +1,18 @@
+{
+  "name": "crowd-3d",
+  "version": "0.1.0",
+  "description": "Hundreds of moving characters in a three.js scene in a handful of draw calls, light enough for phones.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "sideEffects": false,
+  "exports": { ".": "./src/index.js" },
+  "bin": { "crowd-3d": "scripts/cli.mjs" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/smoke.mjs"
+  },
+  "peerDependencies": { "three": ">=0.170.0" },
+  "devDependencies": { "playwright-core": "1.66.1", "three": "0.188.0" },
+  "engines": { "node": ">=20" }
+}

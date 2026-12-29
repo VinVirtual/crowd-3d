@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Runs the command line from anywhere, also through a symbolic link.
+S="${BASH_SOURCE[0]}"
+while [ -L "$S" ]; do D="$(cd "$(dirname "$S")" && pwd)"; S="$(readlink "$S")"; [[ $S == /* ]] || S="$D/$S"; done
+if ! command -v node >/dev/null 2>&1; then echo "crowd-3d needs Node.js 20 or newer: https://nodejs.org" >&2; exit 1; fi
+exec node "$(cd "$(dirname "$S")" && pwd)/scripts/cli.mjs" "$@"

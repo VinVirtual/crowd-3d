@@ -1,0 +1,32 @@
+:root {
+  --paper: #fff6ea;
+  --ink: #241c36;
+  --coral: #ff6b57;
+  --edge: max(1.1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #2a2342; }
+body { color: var(--paper); font: 500 1rem/1.4 ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif; }
+main { position: relative; height: 100dvh; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+header { position: absolute; top: max(1rem, env(safe-area-inset-top)); left: var(--edge); pointer-events: none; text-shadow: 0 1px 14px rgb(36 28 54 / 0.55); }
+h1 { font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; }
+#numbers { margin-top: 0.45rem; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.actions { position: absolute; bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 1.9rem); left: var(--edge); display: flex; gap: 0.5rem; }
+button {
+  min-height: 2.9rem; padding: 0 1.15rem; border: 0; border-radius: 0.85rem; font: inherit; font-weight: 700; cursor: pointer;
+  color: var(--ink); background: var(--paper); box-shadow: 0 3px 0 #cdbfae; transition: transform 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+button.main { padding: 0 1.7rem; color: #2b0d08; background: var(--coral); box-shadow: 0 3px 0 #b63f2f; }
+button[aria-pressed="true"] { transform: translateY(3px); box-shadow: 0 0 0 transparent, inset 0 0 0 2px rgb(36 28 54 / 0.28); }
+button:active { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
+button:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+@media (hover: hover) { button:hover { transform: translateY(-1px); } button[aria-pressed="true"]:hover { transform: translateY(3px); } }
+.hint { position: absolute; bottom: max(0.9rem, env(safe-area-inset-bottom)); left: var(--edge); font-size: 0.8125rem; pointer-events: none; text-shadow: 0 1px 10px rgb(36 28 54 / 0.7); }
+#problem { position: absolute; inset: auto var(--edge) 40%; padding: 1rem; border-radius: 0.85rem; color: var(--ink); background: var(--paper); }
+header, .hint { transition: color 400ms var(--ease); }
+body.bright header, body.bright .hint { color: var(--ink); text-shadow: 0 0 12px rgb(255 246 234 / 0.8); }
+body.film header, body.film .actions, body.film .hint { display: none; }
+@media (prefers-reduced-motion: reduce) { button, header, .hint { transition: none; } }

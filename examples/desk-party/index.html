@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desk party: a crowd-3d example</title>
+<meta name="description" content="Several hundred small robots work at their desks, then stand up and cheer. Drawn in a handful of draw calls.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "../../node_modules/three/build/three.module.js",
+  "three/addons/": "../../node_modules/three/examples/jsm/",
+  "crowd-3d": "../../src/index.js"
+} }
+</script>
+</head>
+<body>
+<main>
+  <canvas id="view" aria-label="A 3D scene of small robots working at rows of desks"></canvas>
+  <header>
+    <h1><span id="count">0</span> robots</h1>
+    <p id="numbers">Loading</p>
+  </header>
+  <div class="actions" role="group" aria-label="What the robots do">
+    <button type="button" data-do="cheer" class="main">Cheer</button>
+    <button type="button" data-do="wave">Wave</button>
+    <button type="button" data-do="type" aria-pressed="true">Back to work</button>
+  </div>
+  <p class="hint">Tap a robot to say hello. Drag to look around.</p>
+  <p id="problem" role="alert" hidden></p>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

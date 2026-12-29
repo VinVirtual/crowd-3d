@@ -1,0 +1,98 @@
+[
+  {
+    "view": "desktop",
+    "size": "1440x900 @1",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": 15,
+    "calls": 17,
+    "maxCalls": 60,
+    "triangles": 1241638,
+    "maxTriangles": 1241638,
+    "medianMs": 8833,
+    "p95Ms": 17249.4,
+    "crowd": {
+      "characters": 481,
+      "visible": 381,
+      "perLevel": [
+        1,
+        102,
+        278
+      ],
+      "trianglesPerLevel": [
+        4974,
+        2070,
+        416
+      ],
+      "triangles": 331762,
+      "budget": 450000,
+      "overBudget": false,
+      "drawCalls": 4,
+      "tier": "high"
+    },
+    "errors": []
+  },
+  {
+    "view": "phone, medium tier",
+    "size": "390x844 @3",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": 35,
+    "calls": 15,
+    "maxCalls": 15,
+    "triangles": 294718,
+    "maxTriangles": 294718,
+    "medianMs": 2099.9,
+    "p95Ms": 4133.1,
+    "crowd": {
+      "characters": 289,
+      "visible": 193,
+      "perLevel": [
+        0,
+        5,
+        188
+      ],
+      "trianglesPerLevel": [
+        4974,
+        2070,
+        416
+      ],
+      "triangles": 88558,
+      "budget": 160000,
+      "overBudget": false,
+      "drawCalls": 3,
+      "tier": "medium"
+    },
+    "errors": []
+  },
+  {
+    "view": "phone, low tier",
+    "size": "390x844 @3",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": 142,
+    "calls": 11,
+    "maxCalls": 11,
+    "triangles": 92020,
+    "maxTriangles": 92020,
+    "medianMs": 166.7,
+    "p95Ms": 1783.4,
+    "crowd": {
+      "characters": 145,
+      "visible": 135,
+      "perLevel": [
+        0,
+        1,
+        134
+      ],
+      "trianglesPerLevel": [
+        4974,
+        2070,
+        416
+      ],
+      "triangles": 57814,
+      "budget": 60000,
+      "overBudget": false,
+      "drawCalls": 3,
+      "tier": "low"
+    },
+    "errors": []
+  }
+]
