@@ -1,0 +1,4 @@
+name: crowd-3d
+# npm ci downloads three.js and playwright-core, so the fresh-clone test needs the network
+sandbox: { network: true }
+test: { install: npm ci --no-audit --no-fund, command: npm test }

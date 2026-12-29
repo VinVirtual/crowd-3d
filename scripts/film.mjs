@@ -48,13 +48,18 @@ export async function saveFilm({ out, fps = 30, crf = 20, log = () => {}, ...opt
     finished.catch(() => {}) // reported by the await below
     ffmpeg.stdin.on('error', () => {})
     const total = Math.round(seconds * fps)
-    for (let i = 0; i < total && ffmpeg.exitCode === null; i++) {
-      const { image } = await draw(i / fps)
-      if (!ffmpeg.stdin.write(image)) await Promise.race([new Promise((r) => ffmpeg.stdin.once('drain', r)), finished])
-      if (i % fps === 0) log(`frame ${i} of ${total}`)
+    try {
+      for (let i = 0; i < total && ffmpeg.exitCode === null; i++) {
+        const { image } = await draw(i / fps)
+        if (!ffmpeg.stdin.write(image)) await Promise.race([new Promise((r) => ffmpeg.stdin.once('drain', r)), finished])
+        if (i % fps === 0) log(`frame ${i} of ${total}`)
+      }
+      ffmpeg.stdin.end()
+      await finished
+    } catch (error) {
+      ffmpeg.kill('SIGKILL') // otherwise it waits for more frames for ever
+      throw error
     }
-    ffmpeg.stdin.end()
-    await finished
     return { out, frames: total }
   })
 }
