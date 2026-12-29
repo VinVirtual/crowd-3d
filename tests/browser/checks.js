@@ -129,19 +129,19 @@ function cleanUp() {
 }
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+/** Waits for something to become true, for up to 15 seconds, so a busy machine is slow but not wrong. */
+async function until(test) { for (let i = 0; i < 300 && !test(); i++) await wait(50); return test() }
 async function loop() {
   let frames = 0
   const run = createLoop({ element: canvas, frame: () => { frames++ } })
-  await wait(400)
-  check('the loop runs while visible', frames > 2, frames)
+  check('the loop runs while visible', await until(() => frames > 2), frames)
   canvas.style.transform = 'translateY(-3000px)'
-  await wait(300)
+  await until(() => !run.isRunning)
   const paused = frames
   await wait(300)
   check('the loop stops when the canvas is off screen', frames === paused && !run.isRunning, frames - paused)
   canvas.style.transform = ''
-  await wait(300)
-  check('and starts again', frames > paused)
+  check('and starts again', await until(() => frames > paused))
   run.dispose()
   const end = frames
   await wait(150)
